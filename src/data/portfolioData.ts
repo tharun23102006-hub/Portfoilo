@@ -1,3 +1,18 @@
+export type SectionId =
+  | 'home'
+  | 'about'
+  | 'skills'
+  | 'projects'
+  | 'certifications'
+  | 'education'
+  | 'contact';
+
+export interface NavigationItem {
+  id: SectionId;
+  label: string;
+  href: string;
+}
+
 export interface TechnicalSkill {
   id: string;
   name: string;
@@ -30,8 +45,10 @@ export interface CertificationItem {
   id: string;
   title: string;
   category: string;
+  issuer: string;
+  completedDate?: string;
+  certificateCode?: string;
   description: string;
-  /** Replace empty string with your certificate image path (e.g., '/assets/powerbi-cert.jpg') when ready. */
   imageUrl: string;
   imageAlt: string;
 }
@@ -60,7 +77,7 @@ export const portfolioData = {
     phoneDisplay: '+91 82205 18608',
     graduationYear: '2028',
     cgpa: '7.91',
-    profileImage: '/src/assets/images/tharun_profile_portrait_1797317298121.jpg',
+    profileImage: '/src/assets/images/tharun_profile_photo.jpg',
     profileImageAlt: 'Portrait of Tharun S, B.Tech Information Technology student',
     summary:
       'I am a motivated B.Tech Information Technology student interested in Software Development, Data Analytics, and Cloud Computing. I enjoy learning new technologies, solving problems, and improving my technical skills. I am looking for internship opportunities where I can gain practical experience and develop my professional skills.',
@@ -68,21 +85,23 @@ export const portfolioData = {
       'Currently pursuing my undergraduate degree in Information Technology at Holy Cross Engineering College, Vagaikulam, I focus on building strong foundations across programming, computer networking, and business intelligence. My goal is to contribute to engineering and analytics teams while growing through hands-on software development internships.',
   },
 
-  /** Replace these placeholder URLs with your actual GitHub and LinkedIn profile URLs. */
+  /** Personal GitHub and LinkedIn profile URLs. */
   social: {
-    githubUrl: 'https://github.com/',
+    githubUrl: 'https://github.com/tharun23102006-hub',
     githubLabel: 'GitHub',
-    linkedinUrl: 'https://www.linkedin.com/',
+    linkedinUrl: 'https://www.linkedin.com/in/tharun-s-20b08633a/',
     linkedinLabel: 'LinkedIn',
   },
 
   navigation: [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Education', href: '#education' },
-    { label: 'Contact', href: '#contact' },
-  ],
+    { id: 'home', label: 'Home', href: '#home' },
+    { id: 'about', label: 'About', href: '#about' },
+    { id: 'skills', label: 'Skills', href: '#skills' },
+    { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'certifications', label: 'Certifications', href: '#certifications' },
+    { id: 'education', label: 'Education', href: '#education' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
+  ] satisfies NavigationItem[],
 
   areasOfInterest: [
     'Cloud Computing',
@@ -197,12 +216,16 @@ export const portfolioData = {
   certifications: [
     {
       id: 'ms-power-bi-beginners',
-      title: 'Microsoft Power BI for Beginners',
+      title: 'Power BI for Beginners',
       category: 'Business Intelligence & Data Analytics',
+      issuer: 'Simplilearn SkillUp (Powered by Microsoft)',
+      completedDate: '19th April 2026',
+      certificateCode: '10125610',
       description:
         'Foundational certification covering Power BI Desktop workflows, data connections, visualization design, and interactive report building.',
-      imageUrl: '',
-      imageAlt: 'Microsoft Power BI for Beginners certificate awarded to Tharun S',
+      imageUrl: '/src/assets/images/power_bi_for_beginners_certificate.png',
+      imageAlt:
+        'Power BI for Beginners Declaration of Completion certificate awarded to Tharun S by Simplilearn SkillUp, powered by Microsoft',
     },
   ] satisfies CertificationItem[],
 

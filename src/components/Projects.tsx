@@ -18,7 +18,7 @@ export function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="py-16 sm:py-24 border-t border-white/[0.06]">
+    <section id="projects" className="py-5 sm:py-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Academic Project"
@@ -26,7 +26,7 @@ export function Projects() {
           description="Practical college initiative translating raw datasets into clear visual insights using Microsoft Power BI."
         />
 
-        <div className="space-y-8">
+        <div className="grid grid-cols-1 gap-8">
           {portfolioData.projects.map((project) => {
             const hasFailed = Boolean(imageFailed[project.id]);
             const hasProjectLink = Boolean(project.projectUrl && project.projectUrl.trim().length > 0);
@@ -34,19 +34,18 @@ export function Projects() {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="glass-surface rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
               >
                 {/* Project Visual Media */}
-                <div className="lg:col-span-6 relative bg-slate-950/60 min-h-[260px] lg:min-h-[340px]">
+                <div className="lg:col-span-6 relative flex bg-slate-950/60 aspect-video lg:aspect-auto lg:min-h-[320px]">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
                     aria-label={`Preview ${project.title}`}
-                    className="group relative w-full h-full block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400"
+                    className="group relative w-full h-full flex items-stretch text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400"
                   >
                     {!hasFailed && project.imageUrl ? (
                       <img
@@ -56,7 +55,7 @@ export function Projects() {
                         onError={() =>
                           setImageFailed((prev) => ({ ...prev, [project.id]: true }))
                         }
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="lg:absolute lg:inset-0 w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-slate-900 via-[#0d152a] to-slate-950 text-center">
@@ -79,20 +78,22 @@ export function Projects() {
                 </div>
 
                 {/* Project Copy */}
-                <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                <div className="lg:col-span-6 p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-5">
                   <div>
                     <p className="text-xs font-medium text-blue-400 mb-2">
                       {project.subtitle}
                     </p>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-4">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3">
                       {project.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
                       {project.description}
                     </p>
-                    <p className="text-sm text-slate-400 mb-6">
-                      {project.guidance}
-                    </p>
+                    {project.guidance && (
+                      <p className="text-sm text-slate-400">
+                        {project.guidance}
+                      </p>
+                    )}
                   </div>
 
                   <div className="pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -139,7 +140,7 @@ export function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative w-full max-w-4xl glass-surface rounded-2xl overflow-hidden"
+            className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto glass-surface rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10">

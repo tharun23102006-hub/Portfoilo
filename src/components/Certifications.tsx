@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Award, Maximize2, X } from 'lucide-react';
+import { Award, Building2, Calendar, Hash, Maximize2, UserCheck, X } from 'lucide-react';
 import { portfolioData, type CertificationItem } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 
@@ -14,7 +14,7 @@ function CertificateArtwork({ title, holder }: { title: string; holder: string }
             Certificate of Completion
           </span>
         </div>
-        <span className="font-mono text-[11px] text-slate-400">Preview Placeholder</span>
+        <span className="font-mono text-[11px] text-slate-400">Preview Unavailable</span>
       </div>
 
       <div className="py-6 text-center">
@@ -28,7 +28,7 @@ function CertificateArtwork({ title, holder }: { title: string; holder: string }
 
       <div className="flex items-center justify-between pt-3 border-t border-white/10 text-[11px] text-slate-400">
         <span>Data Analytics &amp; BI</span>
-        <span>Replace imageUrl in portfolioData.ts</span>
+        <span>Verified Credential</span>
       </div>
     </div>
   );
@@ -48,7 +48,7 @@ export function Certifications() {
   }, [activeCert]);
 
   return (
-    <section id="certifications" className="py-16 sm:py-24 border-t border-white/[0.06]">
+    <section id="certifications" className="py-5 sm:py-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Certifications"
@@ -64,18 +64,17 @@ export function Certifications() {
               <motion.article
                 key={cert.id}
                 initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-8 glass-surface rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="lg:col-span-12 glass-surface rounded-2xl p-5 sm:p-6 lg:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
               >
-                {/* Certificate Image Slot / Editable Placeholder */}
+                {/* Certificate Image Preview Card Trigger */}
                 <div className="md:col-span-6">
                   <button
                     type="button"
                     onClick={() => setActiveCert(cert)}
-                    aria-label={`Inspect ${cert.title} certificate`}
-                    className="group relative w-full aspect-[4/3] block rounded-xl overflow-hidden text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    aria-label={`Preview ${cert.title} certificate`}
+                    className="group relative w-full max-w-[440px] mx-auto aspect-[1403/992] block rounded-xl overflow-hidden border border-white/10 bg-slate-950/80 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     {hasCustomImage ? (
                       <img
@@ -85,7 +84,7 @@ export function Certifications() {
                         onError={() =>
                           setImgFailed((prev) => ({ ...prev, [cert.id]: true }))
                         }
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover:scale-[1.015]"
                       />
                     ) : (
                       <CertificateArtwork
@@ -93,9 +92,9 @@ export function Certifications() {
                         holder={portfolioData.personal.name}
                       />
                     )}
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#060913]/85 border border-white/15 text-xs font-medium text-slate-200 backdrop-blur-md">
-                      <Maximize2 className="w-3 h-3 text-blue-400" aria-hidden="true" />
-                      <span>Expand</span>
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#060913]/85 border border-white/15 text-xs font-medium text-slate-200 backdrop-blur-md shadow-lg transition-colors group-hover:border-blue-400/40 group-hover:text-white">
+                      <Maximize2 className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+                      <span>Preview</span>
                     </span>
                   </button>
                 </div>
@@ -105,15 +104,56 @@ export function Certifications() {
                   <p className="text-xs font-medium text-blue-400 mb-2">
                     {cert.category}
                   </p>
-                  <h3 className="font-display text-xl font-bold text-white mb-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3">
                     {cert.title}
                   </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
                     {cert.description}
                   </p>
-                  <p className="text-xs text-slate-400">
-                    Holder: <span className="text-slate-200 font-medium">{portfolioData.personal.name}</span>
-                  </p>
+
+                  <dl className="pt-4 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="flex items-start gap-2 sm:col-span-2">
+                      <Building2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <div>
+                        <dt className="text-slate-400">Issuing Organization</dt>
+                        <dd className="text-slate-100 font-medium mt-0.5">{cert.issuer}</dd>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <UserCheck className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <div>
+                        <dt className="text-slate-400">Awarded To</dt>
+                        <dd className="text-slate-100 font-medium mt-0.5">
+                          {portfolioData.personal.name}
+                        </dd>
+                      </div>
+                    </div>
+
+                    {cert.completedDate && (
+                      <div className="flex items-start gap-2">
+                        <Calendar className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <dt className="text-slate-400">Completed On</dt>
+                          <dd className="text-slate-100 font-medium mt-0.5">
+                            {cert.completedDate}
+                          </dd>
+                        </div>
+                      </div>
+                    )}
+
+                    {cert.certificateCode && (
+                      <div className="flex items-start gap-2 sm:col-span-2">
+                        <Hash className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <dt className="text-slate-400">Certificate Code</dt>
+                          <dd className="font-mono tabular-nums text-blue-300 font-medium mt-0.5">
+                            {cert.certificateCode}
+                          </dd>
+                        </div>
+                      </div>
+                    )}
+                  </dl>
                 </div>
               </motion.article>
             );
@@ -121,41 +161,48 @@ export function Certifications() {
         </div>
       </div>
 
-      {/* Certificate Modal */}
+      {/* Certificate Lightbox Preview Modal */}
       {activeCert && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="cert-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
           onClick={() => setActiveCert(null)}
         >
           <div
-            className="relative w-full max-w-2xl glass-surface rounded-2xl overflow-hidden"
+            className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto glass-surface rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10">
-              <h3 id="cert-modal-title" className="font-display text-base font-semibold text-white">
-                {activeCert.title}
-              </h3>
+              <div>
+                <h3 id="cert-modal-title" className="font-display text-base sm:text-lg font-semibold text-white">
+                  {activeCert.title}
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {activeCert.issuer}
+                  {activeCert.completedDate ? ` · ${activeCert.completedDate}` : ''}
+                  {activeCert.certificateCode ? ` · Code: ${activeCert.certificateCode}` : ''}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setActiveCert(null)}
-                aria-label="Close certificate view"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-slate-900/70 text-slate-300 hover:text-white hover:border-white/25 transition-colors cursor-pointer"
+                aria-label="Close certificate preview"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-slate-900/70 text-slate-300 hover:text-white hover:border-white/25 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-5 sm:p-6">
-              <div className="aspect-[4/3] w-full rounded-xl overflow-hidden">
+            <div className="p-4 sm:p-6">
+              <div className="aspect-[1403/992] w-full rounded-xl overflow-hidden border border-white/10 bg-slate-950">
                 {activeCert.imageUrl && !imgFailed[activeCert.id] ? (
                   <img
                     src={activeCert.imageUrl}
                     alt={activeCert.imageAlt}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain bg-slate-950"
+                    className="w-full h-full object-contain bg-white"
                   />
                 ) : (
                   <CertificateArtwork
