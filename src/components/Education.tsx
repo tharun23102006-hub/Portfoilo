@@ -4,8 +4,10 @@ import { portfolioData } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 
 export function Education() {
+  const totalItems = portfolioData.education.length;
+
   return (
-    <section id="education" className="py-16 sm:py-24 border-t border-white/[0.06]">
+    <section id="education" className="py-5 sm:py-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Education"
@@ -13,42 +15,49 @@ export function Education() {
           description="Consistent academic progression leading to B.Tech Information Technology."
         />
 
-        <div className="relative pl-6 sm:pl-10">
-          {/* Vertical Timeline Spine */}
-          <div
-            aria-hidden="true"
-            className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/70 via-violet-500/50 to-white/10"
-          />
+        <div className="flex flex-col">
+          {portfolioData.education.map((edu, index) => {
+            const isFirst = index === 0;
+            const isLast = index === totalItems - 1;
 
-          <div className="space-y-8">
-            {portfolioData.education.map((edu, index) => (
+            return (
               <motion.article
                 key={edu.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.4,
-                  delay: index * 0.07,
+                  duration: 0.35,
+                  delay: index * 0.06,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="relative"
+                className="relative flex items-stretch gap-4 sm:gap-5 pb-4 last:pb-0"
               >
-                {/* Timeline Node */}
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-6 sm:-left-10 top-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#0a1020] border border-blue-400/50 flex items-center justify-center shadow-[0_0_0_4px_#060913]"
-                >
-                  <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400" />
-                </span>
+                {/* Timeline Rail & Centered Node */}
+                <div className="relative w-8 sm:w-9 shrink-0 flex justify-center">
+                  {totalItems > 1 && (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-blue-500/70 via-violet-500/50 to-white/15 ${
+                        isFirst ? 'top-8 bottom-0' : isLast ? 'top-0 h-8' : 'top-0 bottom-0'
+                      }`}
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 mt-4 w-8 h-8 rounded-full bg-[#0a1020] border border-blue-400/50 flex items-center justify-center shadow-[0_0_0_4px_#060913] shrink-0"
+                  >
+                    <GraduationCap className="w-4 h-4 text-blue-400" />
+                  </span>
+                </div>
 
-                <div className="glass-surface rounded-2xl p-6 sm:p-7 ml-2 sm:ml-4">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-                    <div>
-                      <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                {/* Education Card */}
+                <div className="flex-1 min-w-0 glass-surface rounded-2xl p-4 sm:p-5">
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2.5 md:gap-6 pb-3 border-b border-white/[0.07]">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug">
                         {edu.degree}
                       </h3>
-                      <p className="text-sm text-slate-300 mt-0.5">
+                      <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                         {edu.institution}
                         {edu.location && (
                           <>
@@ -61,24 +70,23 @@ export function Education() {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs sm:text-sm shrink-0">
-                      <span className="font-mono tabular-nums text-slate-400">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-md border border-white/10 bg-slate-900/70 font-mono text-xs tabular-nums text-slate-300 whitespace-nowrap">
                         {edu.period}
                       </span>
-                      <span aria-hidden="true" className="text-slate-600">
-                        /
-                      </span>
-                      <span className="font-mono tabular-nums font-medium text-blue-400">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-md border border-blue-400/25 bg-blue-500/10 font-mono text-xs tabular-nums font-medium text-blue-300 whitespace-nowrap">
                         {edu.scoreLabel}: {edu.scoreValue}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-400 leading-relaxed">{edu.highlights}</p>
+                  <p className="pt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    {edu.highlights}
+                  </p>
                 </div>
               </motion.article>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

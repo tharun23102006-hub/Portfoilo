@@ -15,7 +15,7 @@ export function About() {
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-24 border-t border-white/[0.06]">
+    <section id="about" className="py-5 sm:py-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="About Me"
@@ -26,10 +26,9 @@ export function About() {
           {/* Left Column: Narrative */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-5 text-base text-slate-300 leading-relaxed"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed"
           >
             <p>{personal.summary}</p>
             <p>{personal.aboutExtended}</p>
@@ -56,10 +55,9 @@ export function About() {
           {/* Right Column: Clean Structured Academic Details */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 glass-surface rounded-2xl p-6 sm:p-8"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 glass-surface rounded-2xl p-5 sm:p-6"
           >
             <h3 className="font-display text-lg font-semibold text-white mb-5">
               Academic Snapshot
