@@ -8,6 +8,7 @@ import { Projects } from './components/Projects';
 import { Certifications } from './components/Certifications';
 import { Education } from './components/Education';
 import { Contact } from './components/Contact';
+import { ScanPortfolioQR } from './components/ScanPortfolioQR';
 import { Footer } from './components/Footer';
 import { portfolioData, type SectionId } from './data/portfolioData';
 
@@ -59,6 +60,8 @@ export default function App() {
         return <Education />;
       case 'contact':
         return <Contact />;
+      case 'qr':
+        return <ScanPortfolioQR />;
     }
   };
 
@@ -85,7 +88,7 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        <Footer />
+        <Footer onOpenQr={() => handleNavigate('qr')} />
       </div>
     </MotionConfig>
   );

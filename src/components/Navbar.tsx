@@ -39,7 +39,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-7 text-xs lg:text-sm font-medium"
+          className="hidden md:flex items-center gap-2.5 lg:gap-4 xl:gap-6 text-xs lg:text-sm font-medium"
         >
           {portfolioData.navigation.map((item) => {
             const isActive = activeSection === item.id;
@@ -66,7 +66,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={downloadResumePdf}
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060913]"
+            className="hidden md:inline-flex items-center gap-2 px-3 lg:px-4 py-2 text-xs lg:text-sm font-medium text-white rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060913]"
           >
             <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Download Resume</span>
