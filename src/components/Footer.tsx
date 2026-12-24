@@ -1,7 +1,11 @@
-import { Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, QrCode } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-export function Footer() {
+interface FooterProps {
+  onOpenQr?: () => void;
+}
+
+export function Footer({ onOpenQr }: FooterProps) {
   const { personal, social } = portfolioData;
   const currentYear = new Date().getFullYear();
 
@@ -56,6 +60,18 @@ export function Footer() {
           >
             <Linkedin className="w-4 h-4" aria-hidden="true" />
           </a>
+
+          {onOpenQr && (
+            <button
+              type="button"
+              onClick={onOpenQr}
+              aria-label="Scan to View Portfolio QR Code"
+              title="Scan to View Portfolio"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-slate-900/60 text-slate-300 hover:text-white hover:border-blue-400/40 transition-colors cursor-pointer"
+            >
+              <QrCode className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
     </footer>

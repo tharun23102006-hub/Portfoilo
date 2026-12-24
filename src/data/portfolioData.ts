@@ -5,7 +5,8 @@ export type SectionId =
   | 'projects'
   | 'certifications'
   | 'education'
-  | 'contact';
+  | 'contact'
+  | 'qr';
 
 export interface NavigationItem {
   id: SectionId;
@@ -77,6 +78,7 @@ export const portfolioData = {
     phoneDisplay: '+91 82205 18608',
     graduationYear: '2028',
     cgpa: '7.91',
+    liveUrl: 'https://portfolio-a3b6a.web.app',
     profileImage: '/src/assets/images/tharun_profile_photo.jpg',
     profileImageAlt: 'Portrait of Tharun S, B.Tech Information Technology student',
     summary:
@@ -101,6 +103,7 @@ export const portfolioData = {
     { id: 'certifications', label: 'Certifications', href: '#certifications' },
     { id: 'education', label: 'Education', href: '#education' },
     { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'qr', label: 'QR Code', href: '#qr' },
   ] satisfies NavigationItem[],
 
   areasOfInterest: [
