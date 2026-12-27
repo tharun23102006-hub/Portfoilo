@@ -1,6 +1,20 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Award, Building2, Calendar, Hash, Maximize2, UserCheck, X } from 'lucide-react';
+import {
+  Award,
+  Building2,
+  Calendar,
+  Clock,
+  ExternalLink,
+  Eye,
+  Hash,
+  Layers,
+  MapPin,
+  Maximize2,
+  ShieldCheck,
+  UserCheck,
+  X,
+} from 'lucide-react';
 import { portfolioData, type CertificationItem } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 
@@ -27,8 +41,8 @@ function CertificateArtwork({ title, holder }: { title: string; holder: string }
       </div>
 
       <div className="flex items-center justify-between pt-3 border-t border-white/10 text-[11px] text-slate-400">
-        <span>Data Analytics &amp; BI</span>
         <span>Verified Credential</span>
+        <span>{holder}</span>
       </div>
     </div>
   );
@@ -56,8 +70,8 @@ export function Certifications() {
           description="Structured training supporting practical data visualization and analytics capability."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {portfolioData.certifications.map((cert) => {
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          {portfolioData.certifications.map((cert, index) => {
             const hasCustomImage = Boolean(cert.imageUrl && !imgFailed[cert.id]);
 
             return (
@@ -65,16 +79,16 @@ export function Certifications() {
                 key={cert.id}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-12 glass-surface rounded-2xl p-5 sm:p-6 lg:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="glass-surface glass-surface-hover rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5"
               >
-                {/* Certificate Image Preview Card Trigger */}
-                <div className="md:col-span-6">
+                <div className="space-y-4">
+                  {/* Certificate Image Preview Trigger */}
                   <button
                     type="button"
                     onClick={() => setActiveCert(cert)}
                     aria-label={`Preview ${cert.title} certificate`}
-                    className="group relative w-full max-w-[440px] mx-auto aspect-[1403/992] block rounded-xl overflow-hidden border border-white/10 bg-slate-950/80 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="group relative w-full aspect-[1403/992] block rounded-xl overflow-hidden border border-white/10 bg-slate-950/80 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     {hasCustomImage ? (
                       <img
@@ -97,28 +111,51 @@ export function Certifications() {
                       <span>Preview</span>
                     </span>
                   </button>
+
+                  {/* Certificate Header & Summary */}
+                  <div>
+                    <p className="text-xs font-medium text-blue-400 mb-1.5">
+                      {cert.category}
+                    </p>
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-2">
+                      {cert.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {cert.description}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Certificate Metadata */}
-                <div className="md:col-span-6 flex flex-col justify-center">
-                  <p className="text-xs font-medium text-blue-400 mb-2">
-                    {cert.category}
-                  </p>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3">
-                    {cert.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
-                    {cert.description}
-                  </p>
-
+                {/* Certificate Metadata & View Certificate Action */}
+                <div className="space-y-4">
                   <dl className="pt-4 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div className="flex items-start gap-2 sm:col-span-2">
                       <Building2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
-                      <div>
+                      <div className="min-w-0">
                         <dt className="text-slate-400">Issuing Organization</dt>
                         <dd className="text-slate-100 font-medium mt-0.5">{cert.issuer}</dd>
                       </div>
                     </div>
+
+                    {cert.programme && (
+                      <div className="flex items-start gap-2 sm:col-span-2">
+                        <Layers className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <dt className="text-slate-400">Programme</dt>
+                          <dd className="text-slate-100 font-medium mt-0.5">{cert.programme}</dd>
+                        </div>
+                      </div>
+                    )}
+
+                    {cert.issuedBy && (
+                      <div className="flex items-start gap-2">
+                        <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <dt className="text-slate-400">Issued By</dt>
+                          <dd className="text-slate-100 font-medium mt-0.5">{cert.issuedBy}</dd>
+                        </div>
+                      </div>
+                    )}
 
                     <div className="flex items-start gap-2">
                       <UserCheck className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
@@ -134,7 +171,7 @@ export function Certifications() {
                       <div className="flex items-start gap-2">
                         <Calendar className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
                         <div>
-                          <dt className="text-slate-400">Completed On</dt>
+                          <dt className="text-slate-400">Date</dt>
                           <dd className="text-slate-100 font-medium mt-0.5">
                             {cert.completedDate}
                           </dd>
@@ -142,18 +179,61 @@ export function Certifications() {
                       </div>
                     )}
 
+                    {cert.duration && (
+                      <div className="flex items-start gap-2">
+                        <Clock className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <dt className="text-slate-400">Duration</dt>
+                          <dd className="text-slate-100 font-medium mt-0.5">{cert.duration}</dd>
+                        </div>
+                      </div>
+                    )}
+
+                    {cert.location && (
+                      <div className="flex items-start gap-2">
+                        <MapPin className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <dt className="text-slate-400">Location</dt>
+                          <dd className="text-slate-100 font-medium mt-0.5">{cert.location}</dd>
+                        </div>
+                      </div>
+                    )}
+
                     {cert.certificateCode && (
                       <div className="flex items-start gap-2 sm:col-span-2">
                         <Hash className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
-                        <div>
+                        <div className="min-w-0">
                           <dt className="text-slate-400">Certificate Code</dt>
-                          <dd className="font-mono tabular-nums text-blue-300 font-medium mt-0.5">
+                          <dd className="font-mono tabular-nums text-blue-300 font-medium mt-0.5 break-all">
                             {cert.certificateCode}
                           </dd>
                         </div>
                       </div>
                     )}
                   </dl>
+
+                  <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
+                    {cert.certificatePdfUrl ? (
+                      <a
+                        href={cert.certificatePdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060913]"
+                      >
+                        <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>View Certificate</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveCert(cert)}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060913]"
+                      >
+                        <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>View Certificate</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </motion.article>
             );
@@ -175,7 +255,7 @@ export function Certifications() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10">
-              <div>
+              <div className="min-w-0">
                 <h3 id="cert-modal-title" className="font-display text-base sm:text-lg font-semibold text-white">
                   {activeCert.title}
                 </h3>
@@ -185,14 +265,27 @@ export function Certifications() {
                   {activeCert.certificateCode ? ` · Code: ${activeCert.certificateCode}` : ''}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveCert(null)}
-                aria-label="Close certificate preview"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-slate-900/70 text-slate-300 hover:text-white hover:border-white/25 transition-colors cursor-pointer shrink-0"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {activeCert.certificatePdfUrl && (
+                  <a
+                    href={activeCert.certificatePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-xs font-medium text-white transition-all whitespace-nowrap"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Open Original PDF</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveCert(null)}
+                  aria-label="Close certificate preview"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-slate-900/70 text-slate-300 hover:text-white hover:border-white/25 transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <div className="p-4 sm:p-6">

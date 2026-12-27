@@ -6,6 +6,7 @@ import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
 import { Certifications } from './components/Certifications';
+import { Achievements } from './components/Achievements';
 import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { ScanPortfolioQR } from './components/ScanPortfolioQR';
@@ -56,6 +57,8 @@ export default function App() {
         return <Projects />;
       case 'certifications':
         return <Certifications />;
+      case 'achievements':
+        return <Achievements />;
       case 'education':
         return <Education />;
       case 'contact':

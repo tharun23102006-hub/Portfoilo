@@ -4,6 +4,7 @@ export type SectionId =
   | 'skills'
   | 'projects'
   | 'certifications'
+  | 'achievements'
   | 'education'
   | 'contact'
   | 'qr';
@@ -47,10 +48,15 @@ export interface CertificationItem {
   title: string;
   category: string;
   issuer: string;
+  programme?: string;
+  issuedBy?: string;
+  duration?: string;
   completedDate?: string;
+  location?: string;
   certificateCode?: string;
   description: string;
   imageUrl: string;
+  certificatePdfUrl?: string;
   imageAlt: string;
 }
 
@@ -63,6 +69,17 @@ export interface EducationItem {
   scoreLabel: string;
   scoreValue: string;
   highlights: string;
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  organization: string;
+  date: string;
+  previewUrl: string;
+  documentUrl: string;
+  fileKind: 'pdf' | 'image';
+  imageAlt: string;
 }
 
 export const portfolioData = {
@@ -101,6 +118,7 @@ export const portfolioData = {
     { id: 'skills', label: 'Skills', href: '#skills' },
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'certifications', label: 'Certifications', href: '#certifications' },
+    { id: 'achievements', label: 'Achievements', href: '#achievements' },
     { id: 'education', label: 'Education', href: '#education' },
     { id: 'contact', label: 'Contact', href: '#contact' },
     { id: 'qr', label: 'QR Code', href: '#qr' },
@@ -230,7 +248,149 @@ export const portfolioData = {
       imageAlt:
         'Power BI for Beginners Declaration of Completion certificate awarded to Tharun S by Simplilearn SkillUp, powered by Microsoft',
     },
+    {
+      id: 'ecell-leaders-development-workshop',
+      title: 'ECell Leaders Development Workshop',
+      category: 'Innovation & Entrepreneurship Leadership',
+      issuer: 'Entrepreneurship Development and Innovation Institute (EDII-TN)',
+      programme: 'Tamil Nadu Youth Innovation & Entrepreneurship Development Programme',
+      issuedBy: 'Government of Tamil Nadu',
+      duration: '2 Days',
+      completedDate: '22–23 December 2026',
+      location: 'Thoothukudi, Tamil Nadu',
+      certificateCode: 'EDIITN/2026//ECL/DEC/1376',
+      description:
+        'Completed a 2-day ECell Leaders Development Workshop training under the Tamil Nadu Youth Innovation & Entrepreneurship Development Programme Scheme, issued by the Government of Tamil Nadu.',
+      imageUrl: '/src/assets/images/ecell_leaders_development_workshop_certificate.png',
+      certificatePdfUrl: '/certificates/ecell_leaders_development_workshop_certificate.pdf',
+      imageAlt:
+        'ECell Leaders Development Workshop certificate issued by Entrepreneurship Development and Innovation Institute (EDII-TN), Government of Tamil Nadu to Tharun S',
+    },
   ] satisfies CertificationItem[],
+
+  achievements: [
+    {
+      id: 'data-analytics-bootcamp-hackathon',
+      title: 'Data Analytics Bootcamp & Elite DataSprint - X Hackathon 2.0',
+      organization: 'Holy Cross Engineering College & Eskillite TechServ',
+      date: '15–22 April 2026',
+      previewUrl: '/src/assets/images/achievements/data_analytics_bootcamp_hackathon.png',
+      documentUrl: '/achievements/data_analytics_bootcamp_hackathon.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'Data Analytics Bootcamp & Elite DataSprint - X Hackathon 2.0 certificate awarded to Tharun S',
+    },
+    {
+      id: 'nexorithm-2k26-paper-presentation',
+      title: 'NEXORITHM 2K26 — Paper Presentation (National Symposium)',
+      organization: 'Infant Jesus College of Engineering (CSE & AI&DS)',
+      date: '18 September 2026',
+      previewUrl: '/src/assets/images/achievements/nexorithm_2k26_paper_presentation.png',
+      documentUrl: '/achievements/nexorithm_2k26_paper_presentation.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'NEXORITHM 2K26 Paper Presentation Certificate of Appreciation awarded to Tharun S',
+    },
+    {
+      id: 'visionary-vibes-vision-vault',
+      title: 'Visionary Vibes Symposium — Vision Vault',
+      organization: 'Kamaraj College & FACE Prep Campus',
+      date: '20 February 2026',
+      previewUrl: '/src/assets/images/achievements/visionary_vibes_vision_vault.png',
+      documentUrl: '/achievements/visionary_vibes_vision_vault.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'Visionary Vibes Symposium Vision Vault Certificate of Participation awarded to Tharun S',
+    },
+    {
+      id: 'sports-day-1500m-first-prize',
+      title: 'Sports Day Celebrations — 1500 mts (I Prize)',
+      organization: 'Holy Cross Engineering College',
+      date: '17 March 2026',
+      previewUrl: '/src/assets/images/achievements/sports_day_1500m_first_prize.png',
+      documentUrl: '/achievements/sports_day_1500m_first_prize.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'Holy Cross Engineering College Sports Day 1500 mts First Prize Certificate of Achievement awarded to Tharun S',
+    },
+    {
+      id: 'sports-day-cricket-runner',
+      title: 'Sports Day Celebrations — Cricket (Runner-Up)',
+      organization: 'Holy Cross Engineering College',
+      date: '17 March 2026',
+      previewUrl: '/src/assets/images/achievements/sports_day_cricket_runner.png',
+      documentUrl: '/achievements/sports_day_cricket_runner.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'Holy Cross Engineering College Sports Day Cricket Runner-Up Certificate of Achievement awarded to Tharun S',
+    },
+    {
+      id: 'sports-day-4x400m-relay-third-prize',
+      title: 'Sports Day Celebrations — 4 × 400 mts Relay (III Prize)',
+      organization: 'Holy Cross Engineering College',
+      date: '17 March 2026',
+      previewUrl: '/src/assets/images/achievements/sports_day_4x400m_relay_third_prize.png',
+      documentUrl: '/achievements/sports_day_4x400m_relay_third_prize.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'Holy Cross Engineering College Sports Day 4x400m Relay Third Prize Certificate of Achievement awarded to Tharun S',
+    },
+    {
+      id: 'thoothukudi-police-mini-marathon-2021',
+      title: 'Police Commemoration Day 2021 — Mini Marathon',
+      organization: 'Thoothukudi District Police (Tamil Nadu Police)',
+      date: '24 October 2021',
+      previewUrl: '/src/assets/images/thoothukudi_police_mini_marathon_2021.png',
+      documentUrl: '/certificates/thoothukudi_police_mini_marathon_2021.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'Thoothukudi District Police Commemoration Day 2021 Mini Marathon Participation Certificate awarded to S. Tharun',
+    },
+    {
+      id: 'jci-namma-thoothukudi-marathon-2023',
+      title: 'Elite Namma Thoothukudi Marathon — 10 KM (Men)',
+      organization: 'Junior Chamber International (JCI) Tuticorin Herculaneum Elite',
+      date: '30 April 2023',
+      previewUrl: '/src/assets/images/jci_namma_thoothukudi_marathon_2023.png',
+      documentUrl: '/certificates/jci_namma_thoothukudi_marathon_2023.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'JCI Tuticorin Herculaneum Elite Namma Thoothukudi Marathon 10 KM Certificate of Participation awarded to Tharun S',
+    },
+    {
+      id: 'republic-day-4x400m-relay-first-2024',
+      title: 'Bharathiyar & Republic Day Zone Level Games — 4 × 400 mts Relay (First Place)',
+      organization: 'School Education Department (Thoothukudi Urban Zone)',
+      date: '2023–2024',
+      previewUrl: '/src/assets/images/republic_day_4x400m_relay_first_2024.png',
+      documentUrl: '/certificates/republic_day_4x400m_relay_first_2024.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'School Education Department Zone Level Games & Sports 4x400m Relay First Place Certificate of Merit awarded to S. Tharun',
+    },
+    {
+      id: 'voc-college-mini-marathon-2021',
+      title: '150th Birth Anniversary Mini Marathon — V.O. Chidambaram',
+      organization: 'V.O. Chidambaram College, Thoothukudi',
+      date: '9 October 2021',
+      previewUrl: '/src/assets/images/voc_college_mini_marathon_2021.png',
+      documentUrl: '/certificates/voc_college_mini_marathon_2021.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'V.O. Chidambaram College 150th Birth Anniversary Mini Marathon Certificate of Participation awarded to S. Tharun',
+    },
+    {
+      id: 'easy-fitness-mini-marathon-2023',
+      title: 'Run for the Stress Free Life — Thoothukudi District Level Mini Marathon',
+      organization: 'Easy Fitness Sports Academy & Yoshikazu Matsushima Karate Association',
+      date: '22 January 2023',
+      previewUrl: '/src/assets/images/easy_fitness_mini_marathon_2023.png',
+      documentUrl: '/certificates/easy_fitness_mini_marathon_2023.pdf',
+      fileKind: 'pdf',
+      imageAlt:
+        'Easy Fitness Sports Academy Thoothukudi District Level Mini Marathon certificate awarded to S. Tharun',
+    },
+  ] satisfies AchievementItem[],
 
   education: [
     {
