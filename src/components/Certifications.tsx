@@ -70,25 +70,29 @@ export function Certifications() {
           description="Structured training supporting practical data visualization and analytics capability."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {portfolioData.certifications.map((cert, index) => {
             const hasCustomImage = Boolean(cert.imageUrl && !imgFailed[cert.id]);
 
             return (
               <motion.article
                 key={cert.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="glass-surface glass-surface-hover rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5"
+                transition={{
+                  duration: 0.35,
+                  delay: Math.min(index, 5) * 0.04,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="glass-surface glass-surface-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-4">
+                <div className="space-y-3.5">
                   {/* Certificate Image Preview Trigger */}
                   <button
                     type="button"
                     onClick={() => setActiveCert(cert)}
                     aria-label={`Preview ${cert.title} certificate`}
-                    className="group relative w-full aspect-[1403/992] block rounded-xl overflow-hidden border border-white/10 bg-slate-950/80 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="group relative w-full aspect-[4/3] block rounded-xl overflow-hidden border border-white/10 bg-slate-950/80 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     {hasCustomImage ? (
                       <img
@@ -98,7 +102,7 @@ export function Certifications() {
                         onError={() =>
                           setImgFailed((prev) => ({ ...prev, [cert.id]: true }))
                         }
-                        className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover:scale-[1.015]"
+                        className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     ) : (
                       <CertificateArtwork
@@ -106,8 +110,8 @@ export function Certifications() {
                         holder={portfolioData.personal.name}
                       />
                     )}
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#060913]/85 border border-white/15 text-xs font-medium text-slate-200 backdrop-blur-md shadow-lg transition-colors group-hover:border-blue-400/40 group-hover:text-white">
-                      <Maximize2 className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#060913]/85 border border-white/15 text-[11px] font-medium text-slate-200 backdrop-blur-md shadow-lg transition-colors group-hover:border-blue-400/40 group-hover:text-white">
+                      <Maximize2 className="w-3 h-3 text-blue-400" aria-hidden="true" />
                       <span>Preview</span>
                     </span>
                   </button>
@@ -117,7 +121,7 @@ export function Certifications() {
                     <p className="text-xs font-medium text-blue-400 mb-1.5">
                       {cert.category}
                     </p>
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-2">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug mb-2">
                       {cert.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -289,7 +293,7 @@ export function Certifications() {
             </div>
 
             <div className="p-4 sm:p-6">
-              <div className="aspect-[1403/992] w-full rounded-xl overflow-hidden border border-white/10 bg-slate-950">
+              <div className="aspect-[4/3] w-full rounded-xl overflow-hidden border border-white/10 bg-slate-950">
                 {activeCert.imageUrl && !imgFailed[activeCert.id] ? (
                   <img
                     src={activeCert.imageUrl}

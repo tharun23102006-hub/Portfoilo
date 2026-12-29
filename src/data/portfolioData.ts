@@ -266,20 +266,24 @@ export const portfolioData = {
       imageAlt:
         'ECell Leaders Development Workshop certificate issued by Entrepreneurship Development and Innovation Institute (EDII-TN), Government of Tamil Nadu to Tharun S',
     },
-  ] satisfies CertificationItem[],
-
-  achievements: [
     {
       id: 'data-analytics-bootcamp-hackathon',
       title: 'Data Analytics Bootcamp & Elite DataSprint - X Hackathon 2.0',
-      organization: 'Holy Cross Engineering College & Eskillite TechServ',
-      date: '15–22 April 2026',
-      previewUrl: '/src/assets/images/achievements/data_analytics_bootcamp_hackathon.png',
-      documentUrl: '/achievements/data_analytics_bootcamp_hackathon.pdf',
-      fileKind: 'pdf',
+      category: 'Data Analytics & Business Intelligence',
+      issuer: 'Holy Cross Engineering College & Eskillite TechServ',
+      duration: '30 Hours',
+      completedDate: '15–22 April 2026',
+      location: 'Tuticorin & Tirunelveli, Tamil Nadu',
+      description:
+        'Completed the 30-Hours Data Analytics Bootcamp and actively participated in Elite DataSprint - X Hackathon 2.0 covering EDA with Python, Microsoft Power BI, SQL querying, and Power BI Service with Python Streamlit.',
+      imageUrl: '/src/assets/images/achievements/data_analytics_bootcamp_hackathon.png',
+      certificatePdfUrl: '/achievements/data_analytics_bootcamp_hackathon.pdf',
       imageAlt:
         'Data Analytics Bootcamp & Elite DataSprint - X Hackathon 2.0 certificate awarded to Tharun S',
     },
+  ] satisfies CertificationItem[],
+
+  achievements: [
     {
       id: 'nexorithm-2k26-paper-presentation',
       title: 'NEXORITHM 2K26 — Paper Presentation (National Symposium)',
